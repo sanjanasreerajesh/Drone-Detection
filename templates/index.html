@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkyFenceAI - Advanced Drone Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">SkyFenceAI</h1>
+            <p class="header-subtitle">Advanced Drone Detection System</p>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+        <div class="content-card">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <a href="{{ url_for('upload_page') }}" class="upload-button" id="uploadBtn">
+                    <i class="fas fa-folder-open upload-icon"></i>
+                    <span>Upload Video File</span>
+                </a>
+            </div>
+
+            <!-- Video Area -->
+            <div class="video-container">
+                <div id="videoPlaceholder" class="video-placeholder">
+                    <div class="placeholder-content">
+                        <i class="fas fa-video placeholder-icon"></i>
+                        <p>Please upload a video file to begin.</p>
+                    </div>
+                </div>
+                <div id="videoPlayer" class="video-player" style="display:none;">
+                    <img id="videoStream" src="{{ url_for('video_feed') }}" alt="Video Stream" />
+                    <div class="video-controls">
+                        <div class="video-info">
+                            <i class="fas fa-play control-icon"></i>
+                            <span id="videoTime">0:00</span>
+                        </div>
+                        <div class="video-actions">
+                            <i class="fas fa-volume-up control-icon"></i>
+                            <i class="fas fa-expand control-icon"></i>
+                            <i class="fas fa-ellipsis-v control-icon"></i>
+                        </div>
+                    </div>
+                    <div class="video-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="control-buttons">
+                <button id="playBtn" class="control-btn" disabled>
+                    <i class="fas fa-play"></i><span>Play</span>
+                </button>
+                <button id="pauseBtn" class="control-btn" disabled>
+                    <i class="fas fa-pause"></i><span>Pause</span>
+                </button>
+                <button id="detectBtn" class="control-btn detect-btn" disabled>
+                    <i class="fas fa-search"></i><span>Start Detection</span>
+                </button>
+                <button id="testAlertBtn" class="control-btn test-btn">
+                    <i class="fas fa-volume-up"></i><span>Test Alert</span>
+                </button>
+            </div>
+
+            <!-- Status -->
+            <div class="status-section">
+                <div id="statusIndicator" class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span id="statusText">Ready to upload video</span>
+                </div>
+                <div id="detectionStatus" class="detection-status" style="display:none;">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Drone Detection Active</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Non‑blocking Alert -->
+    <div id="alertNotification" class="alert-notification" style="display:none;">
+        <div class="alert-content">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>DRONE DETECTED!</span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+      // ensure page shows video once backend reports video_loaded
+      fetch('/status').then(r=>r.json()).then(s=>{ if(s.video_loaded){
+        const ph=document.getElementById('videoPlaceholder');
+        const vp=document.getElementById('videoPlayer');
+        if(ph) ph.style.display='none';
+        if(vp) vp.style.display='block';
+      }});
+    </script>
+</body>0
+</html>
+

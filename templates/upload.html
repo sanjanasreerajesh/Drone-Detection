@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video - SkyFenceAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">SkyFenceAI</h1>
+            <p class="header-subtitle">Advanced Drone Detection System</p>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="content-card">
+            <div class="upload-page">
+                <h2>Upload Video File</h2>
+                <p>Select a video file to begin drone detection analysis.</p>
+
+                <form action="{{ url_for('upload_video') }}" method="post" enctype="multipart/form-data" class="upload-form">
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon-large"></i>
+                        <p>Drag and drop your video file here or click to browse</p>
+                        <input type="file" name="video" id="videoFile" accept="video/*" required>
+                        <button type="button" class="browse-btn" onclick="document.getElementById('videoFile').click()">
+                            Browse Files
+                        </button>
+                    </div>
+                    
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <i class="fas fa-file-video"></i>
+                        <span id="fileName"></span>
+                        <button type="button" class="remove-file" onclick="removeFile()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                            <i class="fas fa-upload"></i>
+                            Upload Video
+                        </button>
+                        <a href="{{ url_for('index') }}" class="cancel-btn">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Main
+                        </a>
+                    </div>
+                </form>
+                
+                <div class="supported-formats">
+                    <h3>Supported Formats</h3>
+                    <div class="format-tags">
+                        <span class="format-tag">MP4</span>
+                        <span class="format-tag">AVI</span>
+                        <span class="format-tag">MOV</span>
+                        <span class="format-tag">MKV</span>
+                        <span class="format-tag">WMV</span>
+                        <span class="format-tag">FLV</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+</body>
+</html>
